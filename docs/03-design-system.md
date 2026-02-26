@@ -1,209 +1,112 @@
 # Design System Specification
 
 ## Philosophy
-**Dark Glassmorphism** — The site uses a deep dark gradient background with frosted glass UI elements layered on top. The glass effect creates depth and a premium feel without being overly loud. Accents are minimal: one primary gradient (violet → purple) used sparingly for CTAs and highlights.
+**Sanity-Like Editorial** — The site uses a high-contrast editorial design language that builds trust, drives conversion, and highlights founder qualities. It is characterized by crisp typography, generous whitespace, strict grid alignment, and minimal but intentional use of color and decorative elements.
 
 ## Color Palette
 
-### Background
+### Neutral Base (Slate/Zinc)
 ```
-Base bg:       #020617  (slate-950)
-Gradient from: #020617  (slate-950)
-Gradient via:  #0f0a1e  (custom deep purple-black)
-Gradient to:   #020617  (slate-950)
+Background:         #ffffff (white)
+Foreground (text):  #0f172a (node-slate-900)
+Subtle Bg:          #f8fafc (slate-50)
+Borders/Hairlines:  #e2e8f0 (slate-200)
+
+Text Muted:         #64748b (slate-500)
+Text Faint:         #94a3b8 (slate-400)
 ```
 
-### Glass Layers (applied to cards, navbar, panels)
+### Bold Accent (Warm Coral/Orange)
 ```
-Glass surface:         bg-white/5     (rgba(255,255,255,0.05))
-Glass border:          border-white/10 (rgba(255,255,255,0.10))
-Glass hover:           bg-white/10    (rgba(255,255,255,0.10))
-Glass active:          bg-white/15    (rgba(255,255,255,0.15))
-Backdrop blur:         backdrop-blur-xl (20px)
-Navbar blur:           backdrop-blur-md (12px)
-```
-
-### Text
-```
-Primary:       text-white           (#ffffff)
-Secondary:     text-white/70        (rgba(255,255,255,0.70))
-Muted:         text-white/50        (rgba(255,255,255,0.50))
-Disabled:      text-white/30        (rgba(255,255,255,0.30))
-```
-
-### Accent (Violet/Purple Gradient)
-```
-From:  #8b5cf6  (violet-500)
-To:    #a855f7  (purple-500)
+Primary Accent: #f97316 (orange-500)
+Accent Light:   #ffedd5 (orange-100)
 
 Usage:
-- CTA buttons (gradient bg)
-- Link hover color
-- Heading gradient text (clip)
+- CTA buttons (solid background)
+- Link hover color (subtle underline)
 - Active nav indicators
-- Tech badges
+- Tiny signature patterns (dots/noise)
+- Important UI badges
 ```
 
-### Semantic Colors
+### Dark Mode (Intentional, Not Inverted)
 ```
-Success:  #10b981  (emerald-500)
-Warning:  #f59e0b  (amber-500)
-Error:    #ef4444  (red-500)
-Info:     #3b82f6  (blue-500)
+Background:         #0f172a (slate-900)
+Foreground:         #f8fafc (slate-50)
+Subtle Bg:          #1e293b (slate-800)
+Borders/Hairlines:  #334155 (slate-700)
+
+Text Muted:         #94a3b8 (slate-400)
+Text Faint:         #64748b (slate-500)
 ```
 
 ## Typography
 
 ### Font Stack
 ```
-Heading font:  Inter (Google Fonts) — variable font, weights 400–800
-Body font:     Inter
-Mono font:     JetBrains Mono — for code blocks only
+Display/Heading:  Inter (Google Fonts) — variable font, weights 600–800
+Body font:        Inter — highly legible for long form reading
+Mono font:        JetBrains Mono — used for "builder cues", code chips, framework tags
 ```
 
-### Scale (Tailwind defaults + custom)
+### Scale
 ```
-Display:    text-5xl / text-7xl (hero heading, responsive)
+Display:    text-5xl / text-7xl (hero heading, confident)
 H1:         text-4xl / text-5xl
 H2:         text-2xl / text-3xl  (section headings)
 H3:         text-xl / text-2xl   (card headings)
-Body:       text-base (16px)
+Body:       text-base (16px)     (generous line-height: leading-relaxed)
 Small:      text-sm (14px)
-Micro:      text-xs (12px)
+CodeChip:   text-xs / text-sm mono
 ```
 
-### Gradient Text (Hero / Section titles)
-```css
-.gradient-text {
-  background: linear-gradient(135deg, #fff 0%, #a855f7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-```
-Tailwind: `bg-gradient-to-br from-white to-purple-400 bg-clip-text text-transparent`
+## Spacing and Layout
+- **Vertical Rhythm**: Open and breathable. `py-24` (96px) desktop / `py-16` (64px) mobile.
+- **Reading Width**: Capped max width for editorial layout. Max `prose` width for blog bodies.
+- **Borders over Shadows**: Rely on crisp 1px hairline borders (`border-slate-200`) instead of heavy box-shadows to define depth and structure.
 
-## Spacing System
-Standard Tailwind 4px base unit. Key spacings:
-```
-Section padding y:   py-24 (96px) desktop / py-16 (64px) mobile
-Container max-width: max-w-6xl (1152px), centered with px-6
-Card padding:        p-6 (24px) default, p-8 (32px) for large cards
-Grid gap:            gap-6 (24px) default
-```
+## Core Component Architecture
 
-## Glassmorphism Component Specs
+### Hero Pattern
+- Statement headline (not "Hi I'm").
+- Product-focused subhead.
+- **Builder Cue**: One-line code chip (`<CodeChip>Ship UI → Reduce friction</CodeChip>`).
+- Two clear CTAs (Primary Solid, Secondary Outline).
 
-### GlassCard (base)
+### Card (Projects & Writing)
 ```
-bg-white/5
-backdrop-blur-xl
-border border-white/10
-rounded-2xl
-shadow-2xl
-shadow-black/20
-transition: hover scale-[1.02] bg-white/10
+bg-white
+border border-slate-200
+rounded-xl
+transition: hover border-slate-300 hover:shadow-sm
+(No heavy glassmorphism blurs or deep shadows)
 ```
 
-### GlassButton (primary CTA)
+### Code Chip / Builder Cue
 ```
-bg-gradient-to-r from-violet-600 to-purple-600
-hover:from-violet-500 hover:to-purple-500
-text-white font-semibold
-px-6 py-3 rounded-xl
-shadow-lg shadow-purple-500/25
-transition-all duration-200
+font-mono text-xs
+bg-slate-100 text-slate-600
+border border-slate-200
+px-2 py-1 rounded-md
 ```
 
-### GlassButton (secondary / ghost)
-```
-bg-white/5
-hover:bg-white/10
-border border-white/10
-text-white font-semibold
-px-6 py-3 rounded-xl
-backdrop-blur-sm
-transition-all duration-200
-```
+### Buttons
+- **Primary**: `bg-slate-900 text-white hover:bg-slate-800 rounded-lg px-5 py-2.5`
+- **Secondary**: `bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 rounded-lg px-5 py-2.5`
 
-### GlassInput
-```
-bg-white/5
-border border-white/10
-focus:border-violet-500/50
-rounded-xl px-4 py-3
-text-white placeholder:text-white/30
-backdrop-blur-sm
-outline-none
-transition: border-color 200ms
-```
-
-### GlassBadge (tech tags)
-```
-bg-violet-500/10
-border border-violet-500/20
-text-violet-300
-text-xs font-medium
-px-3 py-1 rounded-full
-```
-
-### Navbar
-```
-fixed top-0 w-full z-50
-bg-slate-950/80
-backdrop-blur-md
-border-b border-white/5
-```
+### Theme Toggle
+An intentional, crisp switch between Light and Dark mode, placed cleanly in the navigation.
 
 ## Decorative Elements
+- **Signature Motif**: A very subtle dot pattern block (e.g., repeating 1px orange dots spaced 24px apart) or noise texture. Used *sparingly*—perhaps only partially behind the Hero image or in the footer.
+- **No Neon Blobs**: Explicitly avoid large neon glowing background gradients.
 
-### Background Gradient Blobs
-Used behind content to create depth. Absolutely positioned, blurred, non-interactive:
-```
-Blob 1: w-96 h-96, bg-purple-600/20, blur-3xl, top-20 left-10
-Blob 2: w-96 h-96, bg-violet-600/15, blur-3xl, top-40 right-10
-Blob 3: w-64 h-64, bg-indigo-600/10, blur-3xl, bottom-20 left-1/2
-```
-All blobs use `pointer-events-none` and `select-none`.
+## Animations
+- **Transitions**: Keep it snappy and professional.
+- Default: `transition-all duration-200 ease-in-out`
+- **Hover States**: Subtle border color changes or slight background shifts (e.g., `hover:bg-slate-50`), rather than floating/scaling up elements.
 
-### Subtle Grid Pattern (optional, on hero)
-```css
-background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
-background-size: 32px 32px;
-```
-
-## Animations & Transitions
-
-### Principles
-- **No gratuitous animation** — motion only where it adds meaning or feedback
-- **Prefer CSS transitions** over JS animation libraries (better performance)
-- **Respect `prefers-reduced-motion`** — wrap all animations in media query
-
-### Spec
-```
-Default transition:    transition-all duration-200 ease-out
-Hover scale (card):    hover:scale-[1.02]
-Fade in (sections):    opacity-0 → opacity-100, translateY(20px) → 0, duration 600ms
-Nav link hover:        color change + underline scale, 150ms
-Button press:          active:scale-95
-```
-
-## Accessibility Requirements
-- **Contrast ratio**: Minimum 4.5:1 for body text (WCAG AA). All `text-white/70` on dark bg passes.
-- **Focus states**: All interactive elements have visible `:focus-visible` ring (ring-2 ring-violet-500)
-- **Semantic HTML**: `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, `<header>`, `<footer>`
-- **Alt text**: All images have descriptive alt text
-- **Skip link**: Hidden skip-to-content link for keyboard users
-
-## Responsive Breakpoints
-```
-Mobile:   < 640px   (sm)   — single column, simplified nav
-Tablet:   640–1024px (md)  — 2-column grid where appropriate
-Desktop:  > 1024px  (lg+)  — full layout, 3-column grids
-```
-
-## Browser Support
-- Chrome/Edge 88+ (backdrop-filter supported)
-- Firefox 103+ (backdrop-filter supported)
-- Safari 15.4+ (backdrop-filter supported)
-- **Fallback**: For older browsers without backdrop-filter, glass cards fall back to `bg-slate-800/90` (opaque dark)
+## Accessibility
+- Contrast must be 4.5:1 minimum everywhere.
+- Crisp `:focus-visible` outlines (e.g., `focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2`).
+- Semantic HTML used precisely for the editorial hierarchy (`<article>`, `<header>`, `<h1>-<h6>`).

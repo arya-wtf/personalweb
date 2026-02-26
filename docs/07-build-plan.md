@@ -22,31 +22,29 @@
 ---
 
 ## Phase 2 — Layout Shell
-**Goal**: Navbar, Footer, BackgroundGradient working across all pages.
+**Goal**: Navbar, Footer, and base layout working across all pages.
 
 ### Steps
-1. Create `BackgroundGradient.tsx` — fixed dark gradient + blobs
-2. Create `Navbar.tsx` — glass nav with links, mobile menu (useState)
-3. Create `Footer.tsx` — 3-column layout + social links
-4. Update `app/layout.tsx` — wrap children in layout shell, import Inter font
-5. Create placeholder `page.tsx` with "Coming soon" content to verify layout
+1. Create `Navbar.tsx` — clean editorial nav with links, mobile menu (useState)
+2. Create `Footer.tsx` — minimal layout + social links
+3. Update `app/layout.tsx` — wrap children in layout shell, import fonts (Inter, JetBrains Mono)
+4. Create placeholder `page.tsx` with "Coming soon" content to verify layout
 
-**Exit criteria**: Nav and footer visible, glass effect renders, mobile responsive
+**Exit criteria**: Nav and footer visible, fonts loading, mobile responsive
 
 ---
 
-## Phase 3 — Glass UI Components
+## Phase 3 — Core UI Components
 **Goal**: Component library that all pages use.
 
 ### Steps
-1. `components/ui/GlassCard.tsx` — base glass container
-2. `components/ui/GlassButton.tsx` — primary + secondary variants
-3. `components/ui/GlassInput.tsx` — input + textarea variants
-4. `components/ui/GlassBadge.tsx` — tech tag chip
-5. `components/ui/SectionHeading.tsx` — h2 + subtitle pattern
-6. Test all components on a temp dev page
+1. `components/ui/Card.tsx` — base container with hairline borders
+2. `components/ui/SolidButton.tsx` — simple, direct product-UI feel button
+3. `components/ui/CodeChip.tsx` — one-line monospace builder cue
+4. `components/ui/Input.tsx` — clean input + textarea variants
+5. Test all components on a temp dev page
 
-**Exit criteria**: All UI primitives render correctly with correct glass styling
+**Exit criteria**: All UI primitives render correctly with correct styling
 
 ---
 
@@ -54,13 +52,13 @@
 **Goal**: Home page fully built with hardcoded placeholder data.
 
 ### Steps
-1. `components/sections/Hero.tsx`
-2. `components/sections/About.tsx`
-3. `components/sections/FeaturedProjects.tsx` (with mock data)
-4. `components/sections/LatestPosts.tsx` (with mock data)
+1. `components/sections/Hero.tsx` (Statement, CodeChip, CTAs)
+2. `components/sections/ProofStrip.tsx`
+3. `components/sections/ThreePillars.tsx`
+4. `components/sections/FeaturedWork.tsx` (with mock data)
 5. Assemble in `app/page.tsx`
 
-**Exit criteria**: Home page looks complete with glassmorphism design
+**Exit criteria**: Home page looks complete with the Sanity-like design
 
 ---
 
@@ -68,11 +66,14 @@
 **Goal**: All routes exist and render with placeholder content.
 
 ### Steps
-1. `app/projects/page.tsx` + `components/project/ProjectCard.tsx`
-2. `app/projects/[slug]/page.tsx`
-3. `app/blog/page.tsx` + `components/blog/PostCard.tsx`
-4. `app/blog/[slug]/page.tsx` + `components/blog/PortableText.tsx`
-5. `app/contact/page.tsx` with form UI (not yet wired)
+1. `app/work/page.tsx`
+2. `app/work/[slug]/page.tsx` 
+3. `app/writing/page.tsx`
+4. `app/writing/[slug]/page.tsx` + `components/blog/PortableText.tsx`
+5. `app/playground/page.tsx`
+6. `app/about/page.tsx`
+7. `app/hire/page.tsx`
+8. `app/contact/page.tsx` with form UI (not yet wired)
 
 **Exit criteria**: All routes navigable, no 404s, consistent glassmorphism styling
 

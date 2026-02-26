@@ -10,7 +10,7 @@ A personal website for a tech professional and entrepreneur. The site serves as:
 1. **SEO-first**: Rank for personal brand keywords, attract inbound traffic via blog
 2. **CMS-driven**: All content (blog posts, projects, bio) managed via Sanity — no code changes needed to publish
 3. **Performance**: Static-generated pages served from CDN, sub-1s load times
-4. **Design**: Memorable, modern glassmorphism dark theme that reflects a tech/startup aesthetic
+4. **Design**: A "Sanity-like" editorial design system that builds trust and conversion (clean, highly legible, strong typography)
 5. **Scalable**: Clean architecture that can grow — add new content types, pages, or features without major refactors
 
 ## Tech Stack
@@ -19,8 +19,8 @@ A personal website for a tech professional and entrepreneur. The site serves as:
 |---|---|---|
 | Framework | Next.js 14+ (App Router) | SSG + ISR, built-in SEO, file-based routing, TypeScript native |
 | Language | TypeScript | Type safety, better DX, fewer runtime bugs |
-| Styling | Tailwind CSS v3 | Utility-first, glassmorphism utilities built-in (backdrop-blur, bg-opacity) |
-| CMS | Sanity v3 | Schemas in code, GROQ queries, generous free tier, real-time studio |
+| Styling | Tailwind CSS v3 | Utility-first, crisp hairline borders, excellent typography tools |
+| CMS | Sanity | Schemas in code, GROQ queries, generous free tier, real-time studio |
 | Deployment | Vercel (free tier) | Native Next.js, CDN edge network, ISR support, auto-deploy from GitHub |
 | Package manager | npm | Standard, no extra setup needed |
 
