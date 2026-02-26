@@ -1,43 +1,101 @@
-# updatestyle.md: Light Glassmorphism Restyle
+# updatestyle.md: Sanity-Like (But Distinctly Arya) Redesign
 
-This document outlines the changes applied to switch the project from a Dark to a Light Glassmorphism theme, per the approved `light-mode-proposal.md`.
+This document outlines the design system, site structure, and copywriting guidelines for transitioning the personal website to a "Sanity-like" aesthetic that builds trust, drives conversion, and highlights founder/CEO qualities.
 
-## 1. Global CSS (`app/globals.css`)
-- Replaced `--color-background: #020617;` with `--color-background: #f8fafc;` (slate-50).
-- Replaced `--color-foreground: #ffffff;` with `--color-foreground: #0f172a;` (slate-900).
-- Updated `.gradient-text` to `linear-gradient(135deg, #0f172a 0%, #7c3aed 100%)`.
+## 1. Style Definition (Sanity-Like)
 
-## 2. Layout Components (`components/layout/`)
-- **BackgroundGradient**: Sweeping updates to blob colors to use soft pastels instead of deep neons:
-    - Blob 1: `bg-rose-400/20`
-    - Blob 2: `bg-sky-400/20`
-    - Blob 3: `bg-violet-400/20`
-- **Navbar**:
-    - Scrolled BG: `bg-white/70`
-    - Text color: `text-slate-900`
-    - Links: `text-slate-600 hover:text-slate-900`
-    - Mobile Menu: `bg-white`
-- **Footer**:
-    - Update text classes: `text-slate-900`, `text-slate-500`, `text-slate-400`.
-    - Update border: `border-slate-200`.
+The core feel is **"editorial confidence + developer utility"**.
+*   **Editorial Headlines**: Big, statement-first headlines (no generic "Hi I'm...").
+*   **Whitespace & Layout**: Generous whitespace, clean typographic hierarchy, strong grid discipline with repeated section patterns.
+*   **High-Contrast Rhythm**: Alternate light sections with darker sections to create visual rhythm.
+*   **Builder Cues**: Small, inline code chips (monospace, one line max) to signal a "shipping" mentality.
+*   **Signature Motif**: One signature graphic element (e.g., a subtle dot/noise pattern) used sparingly.
+*   **Buttons**: Simple, direct product-UI feel (not overly glossy).
 
-## 3. UI Primitives (`components/ui/`)
-- **GlassCard**: `bg-white/60 backdrop-blur-xl border border-white/80 shadow-2xl shadow-slate-200/50 hover:bg-white/80`
-- **GlassButton**:
-    - Primary: `bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white shadow-lg shadow-violet-500/30`
-    - Secondary: `bg-white/50 border border-white/80 text-slate-900 hover:bg-white/80`
-- **GlassInput**: `bg-white/50 border border-slate-200 focus:border-violet-500 text-slate-900 placeholder:text-slate-400 backdrop-blur-sm`
-- **GlassBadge**: `bg-violet-100 border border-violet-200 text-violet-700`
-- **SectionHeading**:
-    - Title: `text-slate-900`
-    - Subtitle: `text-slate-500`
+## 2. Design Tokens
 
-## 4. Section & Page Components
-Sweeping find-and-replace across all route files:
-- Replace `text-white/70` with `text-slate-600`
-- Replace `text-white/60` with `text-slate-500`
-- Replace `text-white/50` with `text-slate-500`
-- Replace `text-white/40`, `text-white/30` with `text-slate-400`
-- Replace `text-white/20`, `text-white/10` with `text-slate-300`
-- Replace `border-white/5`, `border-white/10` with `border-slate-200`
-- Replace `bg-white/5` with `bg-slate-100/50` or `bg-white/60` where structural (like the image placeholders).
+### Typography
+*   **Display**: Strong sans-serif for headlines (confident, modern).
+*   **Body**: Highly readable sans-serif with generous line height for long-form content.
+*   **Mono**: Monospace font for "builder cues", code snippets, and framework tags.
+
+### Spacing and Layout
+*   **Vertical Rhythm**: Sections must feel open and breathable.
+*   **Reading Width**: Cap the max width for blog posts (editorial column format) for readability.
+*   **Borders vs. Shadows**: Rely on crisp hairline borders for cards and sections rather than heavy shadows.
+
+### Color System
+*   **Neutral Base**: A cohesive light and dark neutral base (e.g., Slate or Zinc).
+*   **Bold Accent**: 1 bold, warm accent color (e.g., Coral, Orange, or Warm Red). Used for badges, links, small highlights, and the signature pattern.
+*   **Dark Mode**: Must be intentionally designed, not just a simple color inversion.
+
+## 3. Component Architecture
+
+*   **Hero**: Statement headline + subheadline + two CTAs + micro-proof line.
+*   **Builder Code Chip**: `[Ship UI → Reduce friction → Increase signups]`
+*   **Cards**: Simple borders, clear hierarchy for projects and writing.
+*   **Code Blocks**: Used in the blog, featuring a clean header and copy button.
+*   **Theme Toggle**: Intentional, smooth transition.
+
+## 4. Site Structure (Sitemap)
+
+The site focuses on two main jobs: **Trust & Authority** and **Conversion**.
+1.  **Home** (Editorial landing page)
+2.  **Work** (Case studies)
+3.  **Writing** (SEO-focused blog)
+4.  **Playground / Labs** (Micro-SaaS & experiments - optional but adds personality)
+5.  **About**
+6.  **Hire / Offers** (The conversion/money page)
+7.  **Contact**
+
+## 5. Page Level Specs & Copywriting
+
+### A. Home Page (Best-Practice Layout)
+1.  **Hero**: 
+    *   *Headline*: "I design and ship calm, conversion-focused SaaS experiences."
+    *   *Subhead*: "I’m Arya Pradana, founder of Elux Space. I help SaaS founders and product teams turn messy ideas into clean UI systems, high-performing landing pages, and dashboards—fast, measurable, and scalable."
+    *   *Builder cue*: `Ship UI → Reduce friction → Increase signups`
+    *   *CTAs*: View Case Studies (Primary), Work With Me (Secondary).
+    *   *Micro-proof line*: "Trusted by teams across SaaS, fintech, and fast-moving product orgs."
+2.  **Proof Strip**: "Small team. High output." &middot; "Designed to convert, not to decorate." &middot; "Built for speed without chaos." &middot; "Systems > heroics."
+3.  **What I Do (3 Pillars)**:
+    *   *Conversion UI & Landing Pages*: High-clarity structure, strong hierarchy, messaging that moves users to action.
+    *   *SaaS Dashboards & Product UX*: Workflows, information architecture, UI systems teams can extend.
+    *   *Systems & Automation*: Process + tooling that reduces iteration time.
+4.  **Featured Work (3)**: Focus on measurable outcomes.
+5.  **Writing Highlights (3)**: Themed around 3 topic tags.
+6.  **Systems I Use**: Short, credible list of automation/tooling.
+7.  **Offers Preview**: Fast paths to work together.
+8.  **Footer**: Minimal links, social, and email.
+
+### B. Case Study Template (Conversion Focused)
+Each case study must include:
+1.  **Context**: Who the client is, industry, stage.
+2.  **Problem + Constraints**: The initial messy state.
+3.  **Approach**: 3–6 bullet points detailing the solution.
+4.  **Deliverables**: Precisely what was shipped.
+5.  **Outcome**: Metrics, timeline, qualitative wins (e.g., "Shipped in 10 days, reduced onboarding steps by 30%").
+6.  **Screens + Process**: High-quality visuals.
+7.  **CTA**: "If you want this outcome, pick an offer."
+
+### C. Writing / Blog
+*   Curated, not a dump. Focus around 3 clear pillars with tag filters.
+*   **Post Template**: Start with a "Why this matters" intro line. Include Callouts (frameworks/checklists) and a soft CTA at the end. Ensure excellent SEO (sitemap, RSS, OG images).
+
+### D. About Page
+*   *Headline*: "I build calm systems for fast teams."
+*   *Body*: "I lead Elux Space, a small distributed team focused on high-leverage design—where clarity and execution matter more than hype. I care about shipping, improving iteration loops, and building frameworks that let teams move faster without burning out."
+*   *Beliefs*: Clarity beats complexity. Systems beat heroics. Proof beats opinions. Calm beats chaos.
+
+### E. Hire / Offers Page
+*   *Headline*: "Pick the fastest path to ship."
+*   *Subhead*: "Whether you need a landing page that converts, a dashboard UX overhaul, or a scalable UI system—choose an engagement that fits your timeline."
+*   *Offers*:
+    1.  **Sprint (7–14 days)**: UI + component direction + handoff-ready assets.
+    2.  **Ongoing (Retainer)**: Design support + systems + iteration management for teams shipping weekly.
+    3.  **Advisory / Audit**: UX audit + prioritized roadmap + quick wins for messy products.
+
+## 6. Extra Improvements (Premium Polish)
+*   **Remove Template Energy**: No generic copy. Every project card has an impact line (e.g., "Improved landing clarity and increased demo intent.").
+*   **Start Here Page**: Curate the 3 best case studies, 3 best posts, and 3 short videos.
+*   **Signature Styling**: Adopt one visual motif (like a subtle noise pattern or editorial stamp) and use it consistently, but not everywhere.
